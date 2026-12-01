@@ -13,7 +13,7 @@ Pipeline
      quantities per attempt, two detector variants
   S2 reliability of the aggregated player trait, computed WITHIN position group
      (split-half across drills + Spearman-Brown), and the pooled version that
-     inflates it -> this is where most public Combine analyses go wrong
+     inflates it -> this is where naive pooled Combine analyses go wrong
   S3 linkage to regular-season outcomes: WR separation at the throw, DB cushion,
      route-level OLS, SE clustered by player, player-cluster bootstrap CI
   S4 where the signal actually lives: the route-family sign flip, priced with a
@@ -367,7 +367,7 @@ RES["reliability"] = dict(
     pooling_inflation_cells=int(len(wide)),
     pooling_median_inflation=float(wide.inflation_vs_best_group.median()),
     pooling_share_pooled_beats_both=float(wide.pooled_beats_both_by_020.mean()),
-    verdict=("the pooled split-half is the number a public notebook would quote; the "
+    verdict=("the pooled split-half is the misleading naive baseline; the "
              "within-group value is the reliability of the trait being used"))
 log("[3] POOLING CHECK w3_t45/raw: pooled %.3f vs within-WR %.3f vs within-DB %.3f"
     % (sb_of("w3_t45", "raw", "POOLED"), sb_of("w3_t45", "raw", "WR"), sb_of("w3_t45", "raw", "DB")))
@@ -1067,4 +1067,3 @@ with open(wp("r8_results.json"), "w") as fh:
     json.dump(RES, fh, indent=1, default=float)
 log("[Z] NOTEBOOK_DONE seed=%d nboot=%d nperm=%d nhalf=%d subset=%s"
     % (SEED, NBOOT, NPERM, NHALF, SUBSET))
-
